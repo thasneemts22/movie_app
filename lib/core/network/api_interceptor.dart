@@ -6,7 +6,7 @@ class ApiAuthInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     
     final queryParams = Map<String, dynamic>.from(options.queryParameters);
-    if (!queryParams.containsKey('api_key')) {
+    if (!queryParams.containsKey('api_key') && ApiConstants.hasApiKey) {
       queryParams['api_key'] = ApiConstants.apiKey;
     }
     if (!queryParams.containsKey('language')) {

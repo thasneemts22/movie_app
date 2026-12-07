@@ -5,10 +5,9 @@
   static const String imageBaseUrlW300 = 'https://image.tmdb.org/t/p/w300';
 
   
-  static const String apiKey = String.fromEnvironment(
-    'TMDB_API_KEY',
-    defaultValue: '2dca580c2a14b55200e784d157207b4d', 
-  );
+  static const String apiKey = String.fromEnvironment('TMDB_API_KEY');
+
+  static bool get hasApiKey => apiKey.trim().isNotEmpty;
 
   
   static const String trendingWeek = '/trending/all/week';
